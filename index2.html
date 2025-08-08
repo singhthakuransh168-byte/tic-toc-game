@@ -1,0 +1,100 @@
+<html>
+    <head>
+       <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+           margin-left: 40%; 
+           margin-top: 10%;
+           background-color: black;
+           color: blue;
+        }
+        .row{
+            display: flex;
+        }
+        .col{
+            height: 50px; 
+            width: 50px;
+            border: 1px solid red;
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            justify-content: center;
+            height: 100px;
+            width: 100px;
+        } 
+        h1{
+            margin-left: 70px;
+            margin-top: -80px;
+            color: aquamarine;
+        }
+        h4{
+           margin-left: 120px;
+           color: chartreuse ;
+        }
+        
+       </style>
+    </head>
+    <body>
+          
+        <h1>Tic Toc Teo</h1>
+
+        <h4>Timer: <span id="">02:00</span></h4>
+
+        <div class="container">
+           <div class="grid">
+                 <div class="row">
+                    <div onclick="handClick(this)" id="0" class="col"></div>
+                    <div onclick="handClick(this)" id="1" class="col"></div>
+                    <div onclick="handClick(this)" id="2" class="col"></div>
+                </div>
+                    <div class="row">
+                    <div onclick="handClick(this)" id="3" class="col"></div>
+                    <div onclick="handClick(this)" id="4" class="col"></div>
+                    <div onclick="handClick(this)" id="5" class="col"></div>
+                </div>
+                    <div class="row">
+                    <div onclick="handClick(this)" id="6" class="col"></div>
+                    <div onclick="handClick(this)" id="7" class="col"></div>
+                    <div onclick="handClick(this)" id="8" class="col"></div>
+                </div>
+           </div>  
+        </div>
+
+
+        <script>
+
+            let currentPlayer = "X";
+            let array = Array(9).fill(null);
+
+             function checkWinner() {
+                  if (
+                       (array[0] !== null && array[0] === array[1] && array[1] === array[2]) ||
+                       (array[3] !== null && array[3] === array[4] && array[4] === array[5]) ||
+                       (array[6] !== null && array[6] === array[7] && array[7] === array[8]) ||
+                       (array[0] !== null && array[0] === array[3] && array[3] === array[6]) ||
+                       (array[1] !== null && array[1] === array[4] && array[4] === array[7]) ||
+                       (array[2] !== null && array[2] === array[5] && array[5] === array[8]) ||
+                       (array[0] !== null && array[0] === array[4] && array[4] === array[8]) ||
+                       (array[2] !== null && array[2] === array[4] && array[4] === array[6])
+                    ){
+                        document.write(`Winner is ${currentPlayer}`);
+                    }
+                }
+
+
+            function handClick(el){
+                const id = Number(el.id);
+                if (array[id] !==null) return;
+                array[id] = currentPlayer;
+                el.innerText = currentPlayer;
+                checkWinner();
+                currentPlayer = currentPlayer === "X" ? "0": "X";
+                
+
+            }
+
+        </script>
+
+
+    </body>
+</html>
